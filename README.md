@@ -29,14 +29,17 @@ To address the aforementioned problem, this project incorporates an ESP32 based 
 - **UI's:** Grafana and Python Streamlit
 - **Coding Platform:** Arduino IDE
 
-## System Architecture (SA Diagram)
-```text
-![image](arduino_2_spotlight.png)
+## System Architecture Diagrams
 
-[LDR Array + Solar Panels (Tracking vs. Fixed)]
-        │  analog / electrical signals
-        ▼
-[ESP32 Firmware] ──(I2C / SPI / PWM)──► [Sensors & Actuators]
-        │  HTTP / Ethernet telemetry
-        ▼
-[InfluxDB Time-Series Store] ──► [Grafana Plots] & [Python Streamlit UI]
+<img width="920" height="92" alt="image" src="https://github.com/user-attachments/assets/55d066b9-9e92-428d-8ebd-2d22774bb818" />
+SpotLight Actuation Architecture Using Arduino Uno
+
+<img width="860" height="101" alt="image" src="https://github.com/user-attachments/assets/cf4a7867-80f5-4b25-8520-40de9b866558" />
+Tracking Panel Actuation Architecture using Arduino Uno
+
+<img width="760" height="535" alt="image" src="https://github.com/user-attachments/assets/e6a6ff9c-94ef-4cd7-aaa2-731af4d12cf2" />
+ESP32 Data Acquisition & Visualization Pipeline
+
+### Per Component Pinout table
+
+
