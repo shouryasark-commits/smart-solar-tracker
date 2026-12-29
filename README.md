@@ -31,7 +31,7 @@ To address the aforementioned problem, this project incorporates an ESP32 based 
 
 ## System Architecture (SA Diagram)
 ```text
-<img width="501" height="616" alt="image" src="https://github.com/user-attachments/assets/01fbd2ac-e3f7-4902-8880-1345477a7128" />
+![image](arduino_2_spotlight.png)
 
 [LDR Array + Solar Panels (Tracking vs. Fixed)]
         │  analog / electrical signals
