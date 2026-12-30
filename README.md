@@ -86,8 +86,8 @@ The project includes real hardware implementation, a Python Streamlit interface,
 Clone the repository and navigate to the project directory:
 
 ```bash
-git clone <your-repo-url>
-cd <your-repo-folder>
+git clone <https://github.com/shouryasark-commits/smart-solar-tracker.git>
+cd <smart-solar-tracker>
 ```
 
 Open the `.ino` sketch in **Arduino IDE**.
