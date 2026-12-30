@@ -40,6 +40,109 @@ Tracking Panel Actuation Architecture using Arduino Uno
 <img width="760" height="535" alt="image" src="https://github.com/user-attachments/assets/e6a6ff9c-94ef-4cd7-aaa2-731af4d12cf2" />
 ESP32 Data Acquisition & Visualization Pipeline
 
-### Per Component Pinout table
+## Schematics (Circuit Wiring Diagrams)
+
+### 1. Wiring diagram of Arduino-Uno 1 with two LDR’s and SG-90 Micro Servo Motor:
+<img width="504" height="297" alt="image" src="https://github.com/user-attachments/assets/9110dfc6-a6fb-47e2-a8db-29cebadd0341" />
+
+### 2. Wiring diagram of Arduino-Uno 2 with TowerPro MG996R Servo and Potentiometer:
+<img width="504" height="326" alt="image" src="https://github.com/user-attachments/assets/fdb76b9e-5ac7-47a4-bc68-3542b00d68f1" />
+
+### 3. Wiring diagram of ESP32 with INA219’s and Solar Panels:
+<img width="509" height="453" alt="image" src="https://github.com/user-attachments/assets/5e65112f-aaa5-466e-a486-b35ab57ed75d" />
+
+
+## Visual Output
+
+The project includes real hardware implementation, a Python Streamlit interface, Grafana visualization, and an InfluxDB database interface for monitoring and analyzing solar panel performance.
+
+### 1. Real Build Photos
+<img width="632" height="332" alt="image" src="https://github.com/user-attachments/assets/5a581057-2458-4bb6-b0ba-47be8584c038" />
+
+
+### 2. Python Streamlit Spotlight Control Interface
+<img width="508" height="302" alt="image" src="https://github.com/user-attachments/assets/c36dd803-22a8-41b4-9b65-e377b3aee3a8" />
+
+<img width="510" height="190" alt="image" src="https://github.com/user-attachments/assets/d9a845d4-f63d-4c47-b7c3-4f0a4855810d" />
+
+
+
+### 3. Grafana Plot
+<img width="510" height="173" alt="image" src="https://github.com/user-attachments/assets/4e6b8237-d0ba-4064-8049-620b02720aa2" />
+
+
+### 4. InfluxDB Database Table Interface
+<img width="510" height="138" alt="image" src="https://github.com/user-attachments/assets/604b7c66-d995-4a6f-8f4c-6130f7804b8d" />
+
+
+## Results & Validation
+
+- **Data Integrity:** Cross-checked live Grafana visualizations against raw InfluxDB records and Streamlit summaries to verify data consistency and confirm zero silent data drops during the testing period.
+
+## How to Run
+
+### 1. Clone & Configure Firmware
+
+Clone the repository and navigate to the project directory:
+
+```bash
+git clone <your-repo-url>
+cd <your-repo-folder>
+```
+
+Open the `.ino` sketch in **Arduino IDE**.
+
+- Verify the pin configurations and sensor address constants.
+- Ensure that the required libraries are installed.
+- Configure the necessary Wi-Fi and database connection settings.
+- Store credentials securely outside version control.
+
+> **Security Note:** Never commit Wi-Fi passwords, API tokens, or database credentials to GitHub.
+
+### 2. Start Telemetry Backend
+
+Launch **InfluxDB** and **Grafana** using local services or Docker.
+
+- Start the InfluxDB database service.
+- Create the required bucket and measurement for storing sensor readings.
+- Configure the InfluxDB connection and authentication settings.
+- Start Grafana and configure InfluxDB as a data source.
+- Set up Grafana dashboards to visualize solar panel voltage, current, power, and other recorded parameters.
+
+### 3. Run Python / Streamlit Interface
+
+Install the required Python dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Launch the Streamlit application:
+
+```bash
+streamlit run app.py
+```
+
+The Streamlit interface provides visualization and monitoring of the solar panel measurements.
+
+## Limitations
+
+- **Sensor & Calibration Drift:** LDR sensor responses may vary due to aging, dust accumulation, and temperature changes, requiring periodic calibration.
+
+- **Testbed Scope:** Bench-level and short-duration experiments do not fully represent long-term seasonal variations, extreme weather conditions, or component degradation.
+
+- **Power Accounting:** The power consumed by the controller, sensors, and tracking actuators must be considered when calculating the net energy gain of the solar tracking system.
+
+## Future Improvements
+
+- **Advanced Energy Monitoring:** Integrate closed-loop irradiance monitoring and Maximum Power Point Tracking (MPPT) data logging to improve performance analysis.
+
+- **Net Energy Analysis:** Calculate net energy gain after accounting for the power consumed by tracking motors and auxiliary electronic components.
+
+- **Automated Calibration:** Implement automated sensor calibration routines to improve measurement accuracy and reliability.
+
+- **Data Validation:** Introduce schema validation and unit consistency checks before writing sensor measurements to InfluxDB.
+
+- **Sample Dataset:** Publish a sanitized sample CSV dataset so that reviewers can test the Streamlit interface and Grafana visualization pipeline without requiring physical hardware.
 
 
